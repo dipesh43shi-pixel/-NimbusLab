@@ -29,7 +29,7 @@ Public cloud deployment. The lab simulates IaaS and a hypervisor in software. No
 
 ## 4. Proof of zero cost
 
-Planned services are Vercel Hobby, Neon Free and GitHub Free. Confirm the account plans and replace this line with your verified no-card and no-paid-plan declaration before submission.
+NimbusLab uses Vercel Hobby for hosting and functions, Neon Free for PostgreSQL in Singapore and GitHub Free for source control. This setup requires no payment card or paid subscription. The rupee amounts in the console are simulated lab charges.
 
 ## 5. Scaling to 800 users
 
@@ -63,13 +63,22 @@ Send JSON with Content-Type application/json. After login retain the nl cookie. 
 | POST /api/policy | Admin {"policy":"First-Fit"} or {"policy":"Best-Fit"} |
 | POST /api/consolidate | Admin {} packs workloads and powers off idle hosts |
 
+### Quick evaluation
+
+1. Sign in as `admin` with the test credentials supplied privately in the submission form.
+2. Create an Ubuntu VM for `python` with 8 vCPU and 12 GB RAM. On an empty pool, Host 01 should have 16 vCPU and 20 GB left. Refresh and check that the VM is still listed.
+3. Migrate to another host with room. Open Activity to inspect the source and destination.
+4. Stop the VM and refresh Billing twice. Its charge should stay constant while stopped. Restart it to resume billing at ₹30 per hour.
+5. Request 33 GB RAM. The scheduler should reject it because no host has more than 32 GB.
+
 ## 7. Important links
 
-- Live demo — add production URL
-- Health — add production URL followed by /health
-- Public GitHub repository — add verified repository URL
-- Video — add viewable Drive or unlisted YouTube URL
+- [Live console](https://nimbuslab-dipesh.vercel.app/)
+- [Backend health and deployed commit](https://nimbuslab-dipesh.vercel.app/health)
+- [Public GitHub repository](https://github.com/dipesh43shi-pixel/-NimbusLab)
+- [Demo video · 2 min 6 s · captioned local walkthrough](https://drive.google.com/file/d/1_byrtlntklSnDRkm2wFbDPRYSVRpoCqw/view?usp=sharing)
+- [Architecture diagram (PNG)](architecture.png)
 
 ## 8. Declaration
 
-AI assistance — OpenAI ChatGPT / Codex generated the initial implementation, tests, architecture diagram, documentation and local walkthrough. Describe your own changes, testing and deployment accurately here. Complete the individual-work declaration only if you can truthfully make it under the course rules.
+I configured Neon and Vercel, pushed the project from my GitHub account, deployed the console and tested the admin login and VM creation. I used OpenAI ChatGPT and Codex to generate the frontend, backend, scheduling and billing code, tests, architecture diagram, documentation and demo video, and to guide deployment and troubleshooting.
