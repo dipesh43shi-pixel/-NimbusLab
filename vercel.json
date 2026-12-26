@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/health", "destination": "/api/index?route=health" },
+    { "source": "/api/:path*", "destination": "/api/index?route=:path*" }
+  ]
+}
